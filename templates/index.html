@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Safety Checker - Protect Yourself from Phishing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🛡️</span>
+                <span class="logo-text">URL<span class="logo-highlight">Shield</span></span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" data-section="home">Home</a>
+                <a href="#scanner" class="nav-link" data-section="scanner">Scan URL</a>
+                <a href="#how-it-works" class="nav-link" data-section="how-it-works">How It Works</a>
+                <a href="#dashboard" class="nav-link protected" data-section="dashboard" style="display: none;">Dashboard</a>
+                <a href="#login" class="nav-link auth-link" data-section="login" id="loginLink">Login</a>
+                <a href="#signup" class="nav-link auth-link" data-section="signup" id="signupLink">Signup</a>
+                <a href="#" class="nav-link" id="logoutLink" style="display: none;">Logout</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        
+        <!-- HOME SECTION -->
+        <section class="section active" id="home" data-section="home">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Check Any URL</span>
+                        <br>Before You Click
+                    </h1>
+                    <p class="hero-subtitle">
+                        Protect yourself from phishing attacks, malware, and malicious links with our advanced URL analysis engine.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">1M+</span>
+                            <span class="stat-label">URLs Analyzed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">99.8%</span>
+                            <span class="stat-label">Accuracy Rate</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Protection</span>
+                        </div>
+                    </div>
+                    <button class="cta-button" onclick="navigateToSection('scanner')">
+                        <span>Scan URL Now</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="hero-visual">
+                    <div class="security-badge">
+                        <div class="badge-icon">🔒</div>
+                        <div class="badge-text">
+                            <span class="badge-title">Secure Analysis</span>
+                            <span class="badge-subtitle">Real-time Protection</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCANNER SECTION -->
+        <section class="section" id="scanner" data-section="scanner">
+            <div class="scanner-section">
+                <div class="section-header">
+                    <h2 class="section-title">URL Security Scanner</h2>
+                    <p class="section-subtitle">Enter any URL to analyze its safety and security status</p>
+                </div>
+                
+                <div class="scanner-container">
+                    <div class="input-group">
+                        <input type="text" id="urlInput" class="url-input" placeholder="https://example.com/suspicious-link" />
+                        <button class="scan-button" id="scanButton">
+                            <span class="button-text">Analyze URL</span>
+                            <span class="button-icon">🔍</span>
+                        </button>
+                    </div>
+                    
+                    <div class="loader" id="loader" style="display: none;">
+                        <div class="scanner-animation">
+                            <div class="scan-line"></div>
+                            <div class="scan-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        <p class="loader-text">Analyzing URL security...</p>
+                    </div>
+                    
+                    <div class="result-container" id="resultContainer" style="display: none;">
+                        <div class="result-card">
+                            <div class="result-header">
+                                <div class="status-badge" id="statusBadge"></div>
+                                <div class="risk-score">
+                                    <span class="score-label">Risk Score</span>
+                                    <span class="score-value" id="riskScore">0</span>
+                                    <span class="score-max">/100</span>
+                                </div>
+                            </div>
+                            
+                            <div class="result-url">
+                                <span class="url-label">Analyzed URL:</span>
+                                <span class="url-value" id="analyzedUrl"></span>
+                            </div>
+                            
+                            <div class="recommendation" id="recommendation"></div>
+                            
+                            <div class="result-details">
+                                <div class="details-section" id="issuesSection">
+                                    <h3 class="details-title">⚠️ Security Issues</h3>
+                                    <ul class="details-list" id="issuesList"></ul>
+                                </div>
+                                
+                                <div class="details-section" id="warningsSection">
+                                    <h3 class="details-title">✓ Security Checks</h3>
+                                    <ul class="details-list positive" id="warningsList"></ul>
+                                </div>
+                            </div>
+                            
+                            <div class="result-timestamp" id="timestamp"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS SECTION -->
+        <section class="section" id="how-it-works" data-section="how-it-works">
+            <div class="how-section">
+                <div class="section-header">
+                    <h2 class="section-title">How It Works</h2>
+                    <p class="section-subtitle">Our multi-layered security analysis process</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔐</div>
+                        <h3 class="feature-title">HTTPS Validation</h3>
+                        <p class="feature-description">Checks if the website uses secure HTTPS encryption to protect your data during transmission.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h3 class="feature-title">Domain Analysis</h3>
+                        <p class="feature-description">Detects IP-based URLs and suspicious domain structures commonly used in phishing attacks.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">📏</div>
+                        <h3 class="feature-title">URL Length Check</h3>
+                        <p class="feature-description">Identifies unusually long URLs that may be attempting to hide malicious content.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3 class="feature-title">Keyword Detection</h3>
+                        <p class="feature-description">Scans for common phishing keywords like "verify", "suspended", or "urgent".</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3 class="feature-title">Real-time Analysis</h3>
+                        <p class="feature-description">Instant security assessment with comprehensive risk scoring and detailed reports.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3 class="feature-title">History Tracking</h3>
+                        <p class="feature-description">Keep track of all your scanned URLs with timestamps and historical data.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD SECTION -->
+        <section class="section" id="dashboard" data-section="dashboard">
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">Your Dashboard</h2>
+                    <p class="section-subtitle" id="dashboardWelcome">Welcome back!</p>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="dashboard-card">
+                        <div class="card-icon safe">✓</div>
+                        <div class="card-content">
+                            <span class="card-value" id="safeCount">0</span>
+                            <span class="card-label">Safe URLs</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon suspicious">⚠</div>
+                        <div class="card-content">
+                            <span class="card-value" id="suspiciousCount">0</span>
+                            <span class="card-label">Suspicious</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon unsafe">✕</div>
+                        <div class="card-content">
+                            <span class="card-value" id="unsafeCount">0</span>
+                            <span class="card-label">Unsafe URLs</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon total">📊</div>
+                        <div class="card-content">
+                            <span class="card-value" id="totalCount">0</span>
+                            <span class="card-label">Total Scans</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="history-container">
+                    <div class="history-header">
+                        <h3 class="history-title">Scan History</h3>
+                        <button class="clear-history-btn" id="clearHistoryBtn">Clear All</button>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <div class="empty-state">
+                            <div class="empty-icon">📭</div>
+                            <p>No scan history yet. Start by scanning a URL!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOGIN SECTION -->
+        <section class="section" id="login" data-section="login">
+            <div class="auth-section">
+                <div class="auth-container">
+                    <div class="auth-header">
+                        <h2 class="auth-title">Welcome Back</h2>
+                        <p class="auth-subtitle">Sign in to access your dashboard</p>
+                    </div>
+                    
+                    <form class="auth-form" id="loginForm">
+                        <div class="form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-input" id="loginUsername" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-input" id="loginPassword" required>
+                        </div>
+                        
+                        <button type="submit" class="auth-button">
+                            <span>Sign In</span>
+                        </button>
+                    </form>
+                    
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#signup" onclick="navigateToSection('signup')">Sign up</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIGNUP SECTION -->
+        <section class="section" id="signup" data-section="signup">
+            <div class="auth-section">
+                <div class="auth-container">
+                    <div class="auth-header">
+                        <h2 class="auth-title">Create Account</h2>
+                        <p class="auth-subtitle">Join us to start protecting yourself</p>
+                    </div>
+                    
+                    <form class="auth-form" id="signupForm">
+                        <div class="form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-input" id="signupUsername" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" id="signupEmail" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-input" id="signupPassword" required>
+                        </div>
+                        
+                        <button type="submit" class="auth-button">
+                            <span>Create Account</span>
+                        </button>
+                    </form>
+                    
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#login" onclick="navigateToSection('login')">Sign in</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
